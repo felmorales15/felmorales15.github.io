@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arma tu plan Hogar: contratar internet, TV y telefonía en línea en Claro</title>
+<meta name="description" content="Diseñé el flujo para armar y contratar planes de hogar de Claro en línea, de la investigación a la entrega a desarrollo.">
+<style>
+:root{--tinta:#14262A;--tinta-2:#4A5759;--petroleo:#0C3038;--naranja:#FF8A0A;--mango:#FFB454;--claro:#E9F0EF;--acento:#006E7B;--linea:#D3DEDE}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Avenir Next",Avenir,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}figure{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ancho{max-width:1248px;margin-inline:auto;padding-inline:24px}
+.ctl{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#fff;color:var(--tinta);font:600 15px/1 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;box-shadow:0 1px 10px rgba(4,22,26,.16);cursor:pointer}
+.ctl:hover{background:#F2F6F6}:focus-visible{outline:3px solid var(--acento);outline-offset:3px}.osc :focus-visible{outline-color:#fff}
+.pie{display:flex;gap:24px;align-items:center;justify-content:space-between;min-height:44px}.pie p{margin:0;font-size:15px;line-height:1.5;max-width:70ch}
+/* Escena: caja que recorta, lienzo a escala y mundo que mueve la cámara */
+.vis{position:relative;overflow:hidden}.lienzo,.mundo{position:absolute;left:0;top:0;transform-origin:0 0}
+.tel{position:absolute;width:399px;height:784px;border-radius:54px;background:#0B1416;padding:12px;box-shadow:0 40px 80px -24px rgba(4,22,26,.42),0 8px 20px rgba(4,22,26,.16)}
+.pan{position:relative;width:375px;height:760px;border-radius:42px;overflow:hidden;background:#B5261D;isolation:isolate}
+.capa{position:absolute;inset:0;background:#fff}.pan img{position:absolute;left:0;top:0;width:375px;max-width:none}
+.cab{position:absolute;inset:0 0 auto;height:74px;overflow:hidden;z-index:5}
+.entra-d{box-shadow:0 0 0 1.5px #fff}
+.velo{position:absolute;inset:0;background:#0B1416}
+.escrito,.completo{position:absolute;left:20px;top:222px;width:332px;height:32px;background:#fff;font:400 16px/32px Roboto,Arial,sans-serif;padding-left:17px;color:#44484A;white-space:pre}
+.cuenta{position:absolute;left:70px;width:242px;overflow:hidden}.pan .cuenta img{position:static;width:242px}
+.dedo{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(20,38,42,.26);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:9;opacity:0}
+p{font-size:19px;line-height:1.62;margin:0 0 20px;max-width:66ch}
+h1,h2{font-weight:600;text-wrap:balance;margin:0}
+/* Apertura */
+.ap{display:grid;grid-template-columns:minmax(380px,40%) 1fr;height:min(100svh,860px);min-height:620px}
+.ap-tx{background:var(--petroleo);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 44px 40px max(24px,calc(50vw - 600px))}
+h1{font-size:clamp(32px,3.400vw,52px);line-height:1.07;letter-spacing:-.022em}.ap-baj{font-size:clamp(17px,1.350vw,20px);line-height:1.5;margin:22px 0 0;color:#D5E3E4;max-width:36ch}
+.ap-res{margin:34px 0 0;font-size:17px;line-height:1.4;max-width:36ch}.ap-res b{display:block;font-size:clamp(40px,3.900vw,58px);line-height:1;letter-spacing:-.025em;font-weight:600;color:var(--naranja);margin-bottom:10px}.ap-res small{display:block;font-size:14px;line-height:1.45;color:#D5E3E4;margin-top:4px}
+.ap-vis{position:relative;display:grid;background:var(--mango)}.ap .ctl{position:absolute;right:24px;bottom:24px;z-index:5}
+.car{position:absolute;left:0;top:0;width:242px;max-width:none;border-radius:14px;z-index:2;box-shadow:0 26px 46px -16px rgba(80,32,0,.5),0 3px 10px rgba(80,32,0,.16)}
+.tot{position:absolute;left:446px;top:574px;width:508px;height:104px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:19px;font-weight:500;box-shadow:0 26px 46px -16px rgba(80,32,0,.4)}.tot p{margin:0;font-size:19px;line-height:1.3;font-weight:500}.tot small{display:block;font-size:16px;line-height:1.3;color:var(--tinta-2);margin-top:4px;max-width:26ch;font-weight:400}.tot em{font-style:normal}.tot span{position:relative;display:block;height:50px;width:200px;overflow:hidden}.tot b{position:absolute;right:0;top:0;line-height:50px;font-size:40px;font-weight:600;letter-spacing:-.02em;color:#006E7B;font-variant-numeric:tabular-nums}
+/* Ficha */
+.ficha{padding-top:56px;padding-bottom:8px}.ficha h2{font-size:17px;color:var(--acento)}.ficha dl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:18px 0 0}.ficha dl div{border-top:2px solid var(--tinta);padding-top:14px}.ficha dt{font-size:16px;font-weight:600;margin-bottom:4px}.ficha dd{margin:0;font-size:17px;line-height:1.45;color:var(--tinta-2)}
+.previo{margin:36px 0 0;font-size:17px;color:var(--tinta-2);max-width:82ch}
+/* Secciones */
+.sec{padding-top:104px}.rej{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 88px;align-items:start;padding-bottom:56px}
+.sec h2{line-height:1.12}.s-nom{display:block;font-size:17px;line-height:1.3;color:var(--acento);margin-bottom:12px}.s-tit{display:block;font-size:clamp(28px,3.100vw,44px);letter-spacing:-.02em}
+.tx>:last-child{margin-bottom:0}.desc{border-top:2px solid var(--tinta);padding-top:16px}.tras{padding-top:56px;padding-bottom:0}
+.llam{margin-top:30px}.llam img{width:375px;border:1px solid var(--linea);border-radius:14px}figcaption.nota,.llam figcaption{font-size:15px;line-height:1.5;color:var(--tinta-2);margin-top:12px}
+.web{background:var(--claro);padding:72px 0 40px}.web .marco{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(4,40,46,.35),0 4px 14px rgba(4,40,46,.08)}.web img{width:100%}
+.banda{background:var(--petroleo);color:#fff;margin-top:0;padding:104px 0 48px}.banda .s-nom{color:var(--naranja)}.banda p{font-size:clamp(20px,1.900vw,26px);line-height:1.5}
+.fin{padding-bottom:120px}.fin .ancho{border-top:0}
+@media(max-width:820px){.ancho{padding-inline:20px}p{font-size:18px}
+.ap{display:flex;flex-direction:column;height:auto;min-height:0}.ap-tx{padding:36px 20px 30px}.ap-res{margin-top:24px}.ap .vis{height:min(116vw,560px)}.ap-vis{padding-bottom:64px}.ap .ctl{right:20px;bottom:16px}
+.ficha{padding-top:40px}.ficha dl{grid-template-columns:1fr 1fr;gap:24px 20px}.sec{padding-top:72px}.rej{grid-template-columns:1fr;gap:22px;padding-bottom:40px}.tras{padding-top:40px;padding-bottom:0}.llam img{width:100%}.web{padding:40px 0 28px}.banda{padding:72px 0 32px}.fin{padding-bottom:80px}}
+.p1{background:var(--petroleo);color:#fff;padding:72px 0 40px}
+.p1-n{margin:0;font-size:20px;line-height:1.3}.p1-n strong{font-size:clamp(40px,5.600vw,76px);line-height:1;font-weight:600;letter-spacing:-.025em;margin-right:10px;font-variant-numeric:tabular-nums}
+.p1-b1,.p1-b2{position:relative;height:64px;margin-top:18px}.p1-b2{margin-top:0}.p1 i{position:absolute;inset:0;transform-origin:0 50%}
+.p1-todo{background:#3F6F79;border-radius:6px}.p1-parte{right:auto!important;width:5.210%;background:var(--naranja);border-radius:6px 0 0 6px}
+.p1-lupa{height:150px}.p1-lupa svg{width:100%;height:100%;display:block}.p1-lupa path{fill:var(--naranja);opacity:.16}
+.p1-n2{position:absolute;margin-top:-84px;right:max(24px,calc(50vw - 600px))}.p1-emp{background:#FFC98A;border-radius:0 0 6px 6px}.p1-ter{right:auto!important;width:63.370%;background:var(--naranja);border-radius:0 0 0 6px}
+.p1-n3{margin-top:18px}.p1 .pie{margin-top:44px}.p1 .pie p{color:#D5E3E4}
+@media(max-width:820px){.p1{padding:48px 0 28px}.p1 .ancho{padding-inline:20px}.p1-n{font-size:17px}.p1-b1,.p1-b2{height:46px}.p1-lupa{height:130px}.p1-n2{right:20px;margin-top:-66px}.pie{flex-wrap:wrap;gap:14px}.p1 .pie{margin-top:32px}}
+.p2{background:var(--claro);padding:72px 0 40px}.p2 p{margin:0}.p2-ini{font-size:20px;padding-bottom:16px}.p2 b{font-weight:600}
+.p2-eje{position:relative;height:132px;border-radius:10px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.p2-lleno{position:absolute;inset:0;background:#B9D8D8;transform-origin:0 50%}
+.p2-frase{position:relative;font-size:clamp(20px,2.500vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.01em;padding:0 20px;text-align:center}
+.p2-riel{position:relative;height:96px}.p2-llama{position:absolute;right:0;top:0;padding:24px 0 0;text-align:right;font-size:20px;line-height:1.3;white-space:nowrap}
+.p2-linea{position:absolute;left:0;top:-132px;width:2px;height:148px;background:var(--tinta)}.p2-reloj{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--acento);font-variant-numeric:tabular-nums}
+.p2-marcas{max-width:none;display:flex;justify-content:space-between;font-size:16px;color:var(--tinta-2);border-top:1px solid #B9C8C8;padding-top:10px}.p2 .pie{margin-top:36px}
+@media(max-width:820px){.p2{padding:48px 0 28px}.p2 .ancho{padding-inline:20px}.p2-ini,.p2-llama{font-size:17px}.p2-eje{height:120px}.p2-linea{top:-120px;height:134px}}
+.p3{background:var(--claro);padding-top:64px}.p3 p{margin:0}
+.p3-rot{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1048px}.p3-rot p{font-size:17px;line-height:1.5;color:var(--tinta-2);max-width:40ch}.p3-rot b{display:block;font-size:22px;line-height:1.25;font-weight:600;color:var(--tinta);margin-bottom:8px}
+.p3 .vis{height:min(540px,50vw);margin-top:36px}.p3-t1{left:40px;top:10px}.p3-t2{left:561px;top:10px}
+.p3-foco{position:absolute;border:3px solid var(--naranja);border-radius:13px;left:14px;top:445px;width:347px;height:46px}
+.p3-lista{position:absolute;left:17px;top:262px;width:340px;background:#fff;border:1px solid #9AA3A4;border-radius:10px;font:400 16px/1 Roboto,Arial,sans-serif;color:#33383A;overflow:hidden;transform-origin:50% 0}.p3-lista span{display:block;padding:13px 20px;border-top:1px solid #E6EAEA}.p3-lista span:first-child{border:0}
+.p3-sis{background:#fff;position:relative;padding:36px 0 0}.p3-cab{font-size:17px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}.p3-cab b{font-size:22px;font-weight:600}.p3-cab span{color:var(--acento);font-weight:600}
+.p3 dl{display:grid;grid-template-columns:repeat(7,auto);margin:22px 0 28px;border-top:2px solid var(--tinta);border-bottom:1px solid var(--linea)}.p3 dl div{padding:14px 12px 16px 0}.p3 dt{font-size:15px;color:var(--tinta-2)}.p3 dd{margin:4px 0 0;font-size:clamp(22px,2.400vw,32px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+@media(max-width:820px){.p3{padding-top:44px}.p3 .ancho{padding-inline:20px}.p3-rot{grid-template-columns:1fr;gap:20px}.p3-rot b{font-size:19px}.p3 .vis{height:min(116vw,560px);margin-top:28px}
+.p3 dl{display:block}.p3 dl div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--linea)}.p3 dl div:first-child{border:0}.p3 dd{margin:0}}
+.p4{background:var(--mango);padding-bottom:28px;--acento:var(--tinta)}.p4-rej{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.p4 .vis{overflow:visible;overflow-y:clip;height:min(780px,88svh);min-height:560px}.p4-pasos{list-style:none;margin:0;padding:48px 0}
+.p4-pasos button{display:grid;grid-template-columns:30px 1fr;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(20,38,42,.35);padding:16px 0;font:inherit;color:inherit;cursor:pointer;position:relative;min-height:44px}
+.p4-pasos b{font-size:22px;line-height:1.25;font-weight:600}.p4-num{font-size:17px;line-height:27px;font-weight:600}.p4-pasos small{grid-column:2;font-size:16px;line-height:1.45;margin-top:4px;max-width:38ch}
+.p4-pasos button[aria-current=false] :is(b,small,.p4-num){color:rgba(20,38,42,.8)}.p4-pasos button[aria-current=step] b{font-size:28px}.p4-barra{position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--tinta);transform-origin:0 50%;transform:scaleX(0)}.p4-pasos button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.p4-plan{position:absolute;z-index:7;left:19px;top:128px;width:337px;height:480px;border-radius:14px;overflow:hidden;background:#fff}.p4-plan img{width:337px}.p4-con{position:absolute;z-index:7;left:0;top:227px;width:375px;height:533px;border-radius:18px 18px 0 0;overflow:hidden;background:#fff}
+@media(max-width:820px){.p4 .ancho{padding-inline:20px}.p4-rej{display:flex;flex-direction:column;gap:0}.p4 .vis{order:-1;width:calc(100% + 40px);margin-inline:-20px;height:min(116vw,560px);min-height:0}.p4-pasos{padding:12px 0 20px;width:100%}.p4-pasos button{padding:12px 0}.p4-pasos b{font-size:19px}.p4-pasos button[aria-current=step] b{font-size:22px}}
+</style>
+
+<link rel="stylesheet" href="../../casos.css">
+<link rel="canonical" href="https://felmorales15.github.io/casos/arma-tu-plan-hogar/">
+<meta property="og:url" content="https://felmorales15.github.io/casos/arma-tu-plan-hogar/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Armar el plan de hogar sin esperar la llamada de un asesor">
+<meta property="og:description" content="Diseñé el flujo para armar y contratar planes de hogar de Claro en línea, de la investigación a la entrega a desarrollo.">
+<meta property="og:image" content="https://felmorales15.github.io/casos/arma-tu-plan-hogar/img/m-campo.jpg">
+</head>
+<body>
+<header class="sitio-cab"><a class="sitio-nombre" href="../../">Felipe<br>Morales</a><nav class="sitio-nav" aria-label="Secciones"><a href="../../#casos">Casos</a><a href="../../#trayectoria">Trayectoria</a><a href="../../#contacto">Contacto</a></nav><a class="sitio-pildora" href="mailto:felipemmd82@gmail.com?subject=Portafolio%20de%20Felipe%20Morales%20(contacto)">Escríbeme</a></header>
+
+<main>
+<header>
+<div class="ap" id="apertura"><div class="ap-tx osc"><h1>Arma tu plan Hogar: contratar internet, TV y telefonía en línea en Claro</h1><p class="ap-baj">Flujo web para armar y contratar el plan de internet, TV y telefonía del hogar sin esperar la llamada de un asesor.</p><p class="ap-res"><b>Unas 18.000</b> instalaciones en el primer trimestre sin pasar por un asesor <small>(fuente: datos comerciales de Claro Colombia, primer trimestre desde el lanzamiento)</small></p></div>
+<div class="ap-vis"><div class="vis" role="img" aria-label="Pantallas del diseño: la persona escribe su dirección, arma internet de 400 MB con 3 repetidores por $123.597 y TV digital avanzada con 2 decos por $76.303, y el valor mensual queda en $199.900."><div class="lienzo"><div class="mundo">
+<div class="tel" style="left:0;top:8px"><div class="pan"><div class="capa entra"><img src="img/m-campo.jpg" alt=""><span class="escrito"></span><div class="sug" style="position:absolute;inset:0"><img src="img/m-sugerencias.jpg" alt=""></div><i class="dedo d1" style="left:150px;top:277px"></i></div>
+<div class="capa entra-d"><div class="rueda" style="position:absolute;inset:0"><div class="capa a0" style="height:1180px"><img src="img/m-arma0.jpg" alt=""><span class="cuenta" style="top:563px"><img src="img/k-r1.jpg" alt=""></span><span class="cuenta" style="top:563px"><img src="img/k-r2.jpg" alt=""></span><span class="cuenta" style="top:563px"><img src="img/k-r3.jpg" alt=""></span><i class="dedo dr" style="left:224px;top:731px"></i><i class="dedo d2" style="left:192px;top:800px"></i></div><div class="capa a1" style="height:1180px"><img src="img/m-arma1.jpg" alt=""><span class="cuenta" style="top:611px"><img src="img/k-d1.jpg" alt=""></span><span class="cuenta" style="top:611px"><img src="img/k-d2.jpg" alt=""></span><i class="dedo dd" style="left:171px;top:805px"></i><i class="dedo d3" style="left:191px;top:873px"></i></div><div class="capa a2" style="height:1180px"><img src="img/m-arma2.jpg" alt=""></div></div></div>
+<div class="cab"><img src="img/m-campo.jpg" alt=""></div></div></div>
+<img class="car k1" src="img/c-internet.jpg" alt=""><img class="car k2" src="img/c-tv.jpg" alt=""><div class="tot"><p>Valor mensual a pagar<small>Incluye 3 repetidores de $5.000 <em class="tot-d">y 2 decos de $15.000</em></small></p><span><b>$123.597</b><b>$199.900</b></span></div></div></div></div><button class="ctl" type="button" data-ctl>Pausar</button></div></div>
+<section class="ancho ficha" aria-labelledby="s-ficha"><h2 id="s-ficha">Ficha</h2><dl><div><dt>Mi rol</dt><dd>Product designer</dd></div><div><dt>Equipo</dt><dd>Una persona de UX writing, una de producto y un equipo de desarrollo</dd></div><div><dt>Duración</dt><dd>Entre finales de 2023 y 2024</dd></div><div><dt>Herramientas</dt><dd>Adobe XD, FigJam, Maze</dd></div></dl><p class="previo">56.923 sesiones, 2.965 empezaron el formulario de dirección y 1.879 lo terminaron en el flujo anterior (fuente: analítica web de la tienda en línea de Claro, 1 al 24 de enero de 2024)</p></section>
+</header>
+<section class="sec" aria-labelledby="s-contexto">
+<div class="ancho rej"><h2 id="s-contexto"><span class="s-nom">Contexto</span><span class="vh">: </span><span class="s-tit">Los planes de hogar se cerraban con un asesor</span></h2>
+<div class="tx"><p>Claro vendía los planes de hogar en paquetes prearmados. Ya existía un flujo en línea, pero muy pocas personas pasaban del formulario de dirección. Por eso la gente dejaba sus datos en el sitio y un asesor la llamaba, tanto para los paquetes como para armar un plan propio.</p>
+<p>Los asesores oían a diario pedidos de cambios a los paquetes. Producto nos trajo el proyecto: un funnel digital donde cada quien armara el suyo.</p></div></div>
+</section>
+
+<section class="sec" aria-labelledby="s-problema">
+<div class="ancho rej"><h2 id="s-problema"><span class="s-nom">El problema</span><span class="vh">: </span><span class="s-tit">Miles de solicitudes dependían de la llamada de un asesor</span></h2>
+<div class="tx"><p>En un trimestre entraban entre 67.000 y 74.000 solicitudes. Las gestionaban asesores de empresas externas (BPO), y Claro pagaba por esa gestión. Era costoso y difícil de escalar.</p>
+<p>En el flujo en línea, la mayoría salía sin empezar el formulario. Del 1 al 24 de enero de 2024 hubo 56.923 sesiones. Solo 2.965 empezaron el formulario y 1.879 lo terminaron (fuente: analítica web de la tienda en línea de Claro, 1 al 24 de enero de 2024). El formulario iba antes de poder ver los planes.</p></div></div>
+<figure class="p1 osc" id="p1" aria-label="Funnel de enero">
+  <div class="ancho">
+    <p class="p1-n p1-n1"><strong>56.923</strong> sesiones</p>
+    <div class="p1-b1" aria-hidden="true"><i class="p1-todo"></i><i class="p1-parte"></i></div>
+    <div class="p1-lupa" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 0H52.100L1000 100H0Z"/></svg></div>
+    <p class="p1-n p1-n2"><strong>2.965</strong> empezaron el formulario</p>
+    <div class="p1-b2" aria-hidden="true"><i class="p1-emp"></i><i class="p1-ter"></i></div>
+    <p class="p1-n p1-n3"><strong>1.879</strong> lo terminaron</p>
+    <figcaption class="pie"><p>Fuente: analítica web de la tienda en línea de Claro, 1 al 24 de enero de 2024. La segunda barra amplía el tramo naranja de la primera.</p><button class="ctl" type="button" data-ctl>Pausar</button></figcaption>
+  </div>
+</figure>
+</section>
+
+<section class="sec" aria-labelledby="s-reparto">
+<div class="ancho rej"><h2 id="s-reparto"><span class="s-nom">Cómo se repartió el trabajo</span><span class="vh">: </span><span class="s-tit">Diseño de punta a punta, textos aparte</span></h2>
+<div class="tx"><p>Yo hice todo el diseño de la experiencia, de la investigación a la entrega a desarrollo, y tuve mesas con legal, prevención de fraude y otras áreas. La persona de UX writing escribió los textos. Desarrollo lo construyó, y el flujo inicial lo validamos con ellos y con producto. No usamos IA en este proyecto.</p></div></div>
+</section>
+
+<section class="sec" aria-labelledby="s-investigacion">
+<div class="ancho rej"><h2 id="s-investigacion"><span class="s-nom">Investigación</span><span class="vh">: </span><span class="s-tit">La llamada podía tardar hasta un día</span></h2>
+<div class="tx"><p>Hablamos con 5 asesores y revisamos 15 llamadas. El hallazgo que más pesó fue la demora. Desde que el asesor recibía los datos hasta que llamaba podían pasar de 10 minutos a 1 día, y para entonces la persona podía haber escogido otro operador.</p>
+<p>En una encuesta a 9 personas, lo más importante era la velocidad, y después el precio y los beneficios. Pedían personalizar, comparar y tener un asesor a mano.</p>
+<p>De los referentes que revisamos salió la idea de validar la cobertura en un solo campo.</p></div></div>
+<figure class="p2" id="p2" aria-label="La espera entre los datos y la llamada">
+  <div class="ancho">
+    <p class="p2-ini"><b>El asesor recibe los datos</b></p>
+    <div class="p2-eje"><i class="p2-lleno" aria-hidden="true"></i><p class="p2-frase">La persona podía haber escogido otro operador</p></div>
+    <div class="p2-riel"><i class="p2-linea" aria-hidden="true"></i><p class="p2-llama"><b>El asesor llama</b><span class="p2-reloj" aria-hidden="true">1 día</span></p></div>
+    <p class="p2-marcas"><span>10 minutos</span><span class="vh"> a </span><span>1 día</span></p>
+    <figcaption class="pie"><p>Un día a escala. Sale de hablar con 5 asesores y revisar 15 llamadas.</p><button class="ctl" type="button" data-ctl>Pausar</button></figcaption>
+  </div>
+</figure>
+</section>
+
+<section class="sec" aria-labelledby="s-decisiones">
+<div class="ancho rej"><h2 id="s-decisiones"><span class="s-nom">Exploración y decisiones</span><span class="vh">: </span><span class="s-tit">Un campo para la dirección</span></h2>
+<div class="tx"><p>Para quitar la espera, la persona tenía que poder contratar en línea. El primer paso era la dirección, donde el flujo anterior perdía a la mayoría.</p>
+<p>La restricción venía de desarrollo, que pedía la dirección por partes: tipo de vía, número, bis, letra, segundo número, número final y orientación. Así la guardaba el sistema de nodos que valida la cobertura. Propusimos un solo campo conectado a Google Maps, con sugerencias, y que el back transformara los datos al formato del sistema.</p>
+<p>Probamos las dos versiones con 9 usuarios y los 9 prefirieron el campo corto, porque las sugerencias les ayudaban a encontrar la dirección sin llenar un formulario largo. La prueba confirmó la propuesta, y esa fue la versión que salió.</p>
+<p class="desc"><strong>Alternativa descartada:</strong> la dirección en campos separados, tal como la guardaba el sistema de nodos.</p></div></div>
+<figure class="p3" id="p3" aria-label="Una dirección, dos formularios">
+  <div class="ancho p3-rot"><p class="p3-no"><b>Alternativa descartada</b>La dirección en campos separados, tal como la guardaba el sistema de nodos.</p><p class="p3-si"><b>Un solo campo, elegido por los 9 usuarios de la prueba</b>Las sugerencias les ayudaban a encontrar la dirección sin llenar un formulario largo.</p></div>
+  <div class="vis" role="img" aria-label="Dos pantallas del diseño. A la izquierda, el formulario con la dirección en campos separados. A la derecha, un solo campo con sugerencias."><div class="lienzo"><div class="mundo">
+    <div class="tel p3-t1"><div class="pan"><div class="capa p3-rueda" style="bottom:auto;height:1091px"><img src="img/m-partes.jpg" alt=""><i class="p3-foco"></i></div><div class="cab"><img src="img/m-partes.jpg" alt=""></div></div></div>
+    <div class="tel p3-t2"><div class="pan"><div class="capa"><img src="img/m-campo.jpg" alt=""><span class="escrito"></span><span class="completo">Carrera 123 Bis A # 45-25 Sur</span>
+      <div class="p3-lista"><span>Carrera 123 Bis A # 45-25 Sur</span><span>Carrera 123 Bis A # 45-28 Sur</span><span>Carrera 123 Bis # 45-10 Sur</span></div><i class="dedo" style="left:150px;top:279px"></i></div></div></div>
+  </div></div></div>
+  <div class="p3-sis"><div class="ancho">
+    <p class="p3-cab"><b>Formato del sistema de nodos</b><span>El back transforma los datos</span></p>
+    <dl><div><dt>Tipo de vía</dt><dd>Carrera</dd></div><div><dt>Número</dt><dd>123</dd></div><div><dt>Bis</dt><dd>Bis</dd></div><div><dt>Letra</dt><dd>A</dd></div><div><dt>Segundo número</dt><dd>45</dd></div><div><dt>Número final</dt><dd>25</dd></div><div><dt>Orientación</dt><dd>Sur</dd></div></dl>
+    <figcaption class="pie"><p>Campo corto elegido, frente a campos separados descartados. Dirección de ejemplo.</p><button class="ctl" type="button" data-ctl>Pausar</button></figcaption>
+  </div></div>
+</figure>
+<div class="ancho rej tras"><span></span><div class="tx"><p>En otra prueba, en Maze, aparecieron más problemas. Tres de los nueve comentarios decían que no encontraban los planes o la opción de armar el paquete, que estaba en el menú. Dos se confundieron al escoger los decodificadores y uno no pudo quitar un adicional. Con esos comentarios cambiamos los textos y la interacción.</p></div></div>
+</section>
+
+<section class="sec" aria-labelledby="s-solucion">
+<div class="ancho rej"><h2 id="s-solucion"><span class="s-nom">La solución</span><span class="vh">: </span><span class="s-tit">De la dirección a la cita de instalación</span></h2>
+<div class="tx"><p>La persona escribe su dirección y el sistema valida la cobertura. Si hay servicio, ve un plan sugerido que puede comprar así o cambiar para armar el suyo. El precio se actualiza con cada cambio. Después firma el contrato y agenda la instalación.</p>
+<p>Dejamos un botón para pedir la llamada de un asesor, por flexibilidad con quienes la preferían.</p><figure class="llam"><img src="img/llamame.jpg" width="750" height="220" loading="lazy" alt="O si prefieres te llamamos, con el botón Llámame debajo."><figcaption>Botón para pedir la llamada, en el archivo de diseño</figcaption></figure></div></div>
+<figure class="p4" id="p4" aria-label="De la cobertura a la instalación">
+  <div class="ancho p4-rej">
+    <ol class="p4-pasos"><li><button type="button"><i class="p4-barra" aria-hidden="true"></i><span class="p4-num">1</span><b>Cobertura</b><small>La persona escribe su dirección y el sistema valida la cobertura.</small></button></li><li><button type="button"><i class="p4-barra" aria-hidden="true"></i><span class="p4-num">2</span><b>Plan sugerido</b><small>Si hay servicio, ve un plan sugerido que puede comprar así o cambiar para armar el suyo.</small></button></li><li><button type="button"><i class="p4-barra" aria-hidden="true"></i><span class="p4-num">3</span><b>Armar el plan</b><small>El precio se actualiza con cada cambio.</small></button></li><li><button type="button"><i class="p4-barra" aria-hidden="true"></i><span class="p4-num">4</span><b>Contrato</b><small>Después firma el contrato.</small></button></li><li><button type="button"><i class="p4-barra" aria-hidden="true"></i><span class="p4-num">5</span><b>Instalación</b><small>Y agenda la instalación.</small></button></li></ol>
+    <div class="vis" role="img" aria-label="Pantallas del diseño en un celular: el campo de dirección, el plan sugerido, el plan que se arma con su precio, el contrato y la cita de instalación."><div class="lienzo"><div class="mundo"><div class="tel" style="left:0;top:8px"><div class="pan">
+      <div class="capa"><img src="img/m-campo.jpg" alt=""><span class="escrito"></span><div class="sug" style="position:absolute;inset:0"><img src="img/m-sugerencias.jpg" alt=""></div><i class="dedo d1" style="left:150px;top:277px"></i></div>
+      <div class="capa a0"><img src="img/m-arma0.jpg" alt="" style="top:-448px"><span class="cuenta" style="top:115px"><img src="img/k-r1.jpg" alt=""></span><span class="cuenta" style="top:115px"><img src="img/k-r2.jpg" alt=""></span><span class="cuenta" style="top:115px"><img src="img/k-r3.jpg" alt=""></span></div><div class="capa a1"><img src="img/m-arma1.jpg" alt="" style="top:-473px"><span class="cuenta" style="top:138px"><img src="img/k-d1.jpg" alt=""></span><span class="cuenta" style="top:138px"><img src="img/k-d2.jpg" alt=""></span></div><div class="capa a2"><img src="img/m-arma2.jpg" alt="" style="top:-358px"></div>
+      <i class="dedo dr" style="left:224px;top:283px"></i><i class="dedo dd" style="left:171px;top:332px"></i><i class="dedo d3" style="left:192px;top:352px"></i><i class="dedo d4" style="left:191px;top:400px"></i>
+      <div class="cab"><img src="img/m-campo.jpg" alt=""></div>
+      <div class="velo" style="z-index:6"></div>
+      <div class="p4-plan"><img src="img/m-plan.jpg" alt=""><i class="dedo d2" style="left:168px;top:446px"></i></div>
+      <div class="p4-con"><img src="img/m-contrato.jpg" alt=""></div>
+      <div class="capa ins" style="z-index:8"><img src="img/m-instalacion.jpg" alt=""><i class="dedo d5" style="left:328px;top:476px"></i></div>
+    </div></div></div></div></div>
+  </div>
+  <figcaption class="ancho pie"><p>Pantallas del diseño. Escoge un paso para verlo.</p><button class="ctl" type="button" data-ctl>Pausar</button></figcaption>
+</figure>
+<figure class="web"><div class="ancho"><div class="marco"><img src="img/d-internet.jpg" width="2186" height="1024" loading="lazy" alt="Pantalla del diseño en computador: Arma tu plan hogar, pestaña Internet, con tres paquetes y sus precios."></div><figcaption class="nota">Los planes de internet en la versión para computador</figcaption></div></figure>
+</section>
+
+<section class="banda osc" aria-labelledby="s-resultados">
+<div class="ancho rej"><h2 id="s-resultados"><span class="s-nom">Resultados</span><span class="vh">: </span><span class="s-tit">Instalaciones sin pasar por un asesor</span></h2>
+<div class="tx"><p>En el primer trimestre después del lanzamiento se hicieron unas 18.000 instalaciones por el flujo nuevo, sin asesores (fuente: datos comerciales de Claro Colombia, primer trimestre desde el lanzamiento). Para la empresa fue un ahorro, porque esas ventas ya no pasaban por la gestión externa.</p></div></div>
+</section>
+
+<section class="sec" aria-labelledby="s-aprendizajes">
+<div class="ancho rej"><h2 id="s-aprendizajes"><span class="s-nom">Aprendizajes</span><span class="vh">: </span><span class="s-tit">Preguntar a cada sistema qué dato necesita</span></h2>
+<div class="tx"><p>La próxima vez revisaríamos con desarrollo, antes de diseñar el formulario, qué datos necesita cada sistema y cuáles se pueden transformar por back. También probaríamos antes cómo se llega al flujo desde el menú, porque ahí se perdía la opción de armar el paquete.</p></div></div>
+</section>
+
+<section class="sec fin" aria-labelledby="s-siguiente"><div class="ancho">
+<!-- El enlace al caso de eSIM va alrededor del texto de .s-tit cuando esa página exista. -->
+<h2 id="s-siguiente"><span class="s-nom">Siguiente caso</span><span class="vh">: </span><span class="s-tit">Cambio de SIM Card a eSIM desde la app de Claro Colombia</span></h2></div></section>
+</main>
+<nav class="sitio-sig" aria-label="Siguiente caso"><p>Siguiente caso</p><a href="../claro-whatsapp/"><span>Más gestiones en WhatsApp, menos llamadas al call center</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a></nav>
+<footer class="sitio-pie"><a href="../../#casos">Volver a los casos</a><a href="#">Volver arriba</a></footer>
+
+<script>
+/* Motor: cada pieza es una línea de tiempo de Web Animations. Se puede pausar, repetir y saltar a un instante.
+   ?capture=1, ?reduced=1 o movimiento reducido: estado final quieto. ?t=ms: la pieza quieta en ese instante. */
+const Ruta = (() => {
+  const q = new URLSearchParams(location.search), fijo = q.get('t');
+  const quieto = q.has('capture') || q.has('reduced') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const chica = matchMedia('(max-width:820px)');
+  const S = 'cubic-bezier(.62,.02,.18,1)', F = 'cubic-bezier(.22,.8,.2,1)', L = 'linear';
+  const o = v => ({ opacity: v }), T = v => ({ transform: v }), X = v => T(`translateX(${v}px)`), Y = v => T(`translateY(${v}px)`);
+  const escenas = [];
+  // c: {D, fin, bucle, caja:[ancho,alto,anchoCel,altoCel], armar(g), cada(t,g)}
+  function escena(r, c) {
+    if (!r) return;
+    const g = { r, c, as: [], vis: false, pausado: false, hecho: false, $: s => r.querySelector(s), $$: s => [...r.querySelectorAll(s)] };
+    const b = g.$('[data-ctl]'), li = g.$('.lienzo'), caja = g.$('.vis');
+    // pista: [ms, propiedades, curva hasta el siguiente punto]
+    g.pista = (el, ps) => {
+      ps = ps.slice(); if (ps[0][0] > 0) ps.unshift([0, ps[0][1]]); if (ps.at(-1)[0] < g.D) ps.push([g.D, ps.at(-1)[1]]);
+      const a = el.animate(ps.map(([t, p, e]) => ({ ...p, offset: t / g.D, easing: e || S })), { duration: g.D, iterations: c.bucle ? Infinity : 1, fill: 'both' });
+      a.pause(); g.as.push(a);
+    };
+    g.ver = (el, a, z, d = 380) => g.pista(el, [[a, o(0)], [a + d, o(1)], ...(z ? [[z, o(1)], [z + d, o(0)]] : [])]);
+    g.toque = (el, ...ts) => g.pista(el, [[0, { opacity: 0, transform: 'scale(1.3)' }], ...ts.flatMap(t => [
+      [t - 330, { opacity: 0, transform: 'scale(1.3)' }, F], [t - 80, { opacity: 1, transform: 'scale(1)' }], [t + 60, { opacity: 1, transform: 'scale(.8)' }], [t + 330, { opacity: 0, transform: 'scale(1.1)' }]])]);
+    // varios toques seguidos en el mismo punto: aparece, presiona en cada instante y se va
+    g.toques = (el, ts) => g.pista(el, [[0, { opacity: 0, transform: 'scale(1.3)' }], [ts[0] - 400, { opacity: 0, transform: 'scale(1.3)' }, F], [ts[0] - 130, { opacity: 1, transform: 'scale(1)' }],
+      ...ts.flatMap(t => [[t - 90, { opacity: 1, transform: 'scale(1)' }], [t + 40, { opacity: 1, transform: 'scale(.78)' }], [t + 200, { opacity: 1, transform: 'scale(1)' }]]), [ts.at(-1) + 480, { opacity: 0, transform: 'scale(1.1)' }]]);
+    g.escribe = (el, txt, t0, fin) => {
+      el.innerHTML = [...txt].map(c => `<span>${c}</span>`).join('');
+      g.pista(el, [[0, o(0), L], [t0 - 2, o(0), L], [t0, o(1)], ...(fin ? [[fin - 1, o(1), L], [fin, o(0)]] : [])]);
+      [...el.children].forEach((s, i) => { const m = t0 + i * 82 + (i > 7 ? 130 : 0) + (i % 3) * 20; g.pista(s, [[0, o(0), L], [m - 1, o(0), L], [m, o(1)]]); });
+    };
+    // cámara: centra el punto (x,y) del mundo en la caja, con escala s
+    g.camara = ps => g.pista(g.$('.mundo'), ps.map(([t, [x, y, s], e]) => [t, T(`translate(${g.W / 2 - x * s}px,${g.H / 2 - y * s}px) scale(${s})`), e]));
+    const ahora = () => { const t = g.as[0].currentTime || 0; return c.bucle ? t % g.D : Math.min(t, g.D); };
+    const rot = () => { if (b) b.textContent = g.hecho && !c.bucle ? 'Repetir' : g.pausado ? 'Continuar' : 'Pausar'; };
+    g.ir = () => { const corre = g.vis && !g.pausado && !g.hecho && fijo == null && !quieto; g.as.forEach(a => corre ? a.play() : a.pause()); rot(); if (corre) lazo(); };
+    g.saltar = t => g.as.forEach(a => a.currentTime = t);
+    let viva = 0; const lazo = () => { cancelAnimationFrame(viva); const paso = () => {
+      const t = ahora(); c.cada?.(t, g);
+      if (!c.bucle && t >= g.D - 1) { g.hecho = true; g.saltar(g.D); g.as.forEach(a => a.pause()); rot(); return; }
+      if (g.vis && !g.pausado && !g.hecho) viva = requestAnimationFrame(paso); }; viva = requestAnimationFrame(paso); };
+    const medir = () => { if (!li) return; const k = caja.getBoundingClientRect(), s = Math.min(k.width / g.W, k.height / g.H); li.style.transform = `translate(${(k.width - g.W * s) / 2}px,${(k.height - g.H * s) / 2}px) scale(${s})`; };
+    const montar = () => {
+      const t = g.as.length ? ahora() : 0; g.as.forEach(a => a.cancel()); g.as = []; g.cel = chica.matches;
+      if (c.caja) [g.W, g.H] = g.cel ? c.caja.slice(2) : c.caja.slice(0, 2);
+      g.D = typeof c.D === 'function' ? c.D(g) : c.D; c.armar(g); medir();
+      const f = quieto ? (c.fin ?? g.D) : fijo != null ? Math.min(+fijo, g.D) : g.hecho ? g.D : Math.min(t, g.D); g.saltar(f); c.cada?.(f, g); g.ir();
+    };
+    montar(); chica.addEventListener('change', montar); if (caja) new ResizeObserver(medir).observe(caja);
+    if (b) { if (quieto) b.hidden = true; b.addEventListener('click', () => { if (g.hecho && !c.bucle) { g.hecho = false; g.pausado = false; g.saltar(0); } else g.pausado = !g.pausado; g.ir(); }); }
+    let empezo = !!c.bucle;
+    new IntersectionObserver(e => { const x = e.at(-1), alto = x.boundingClientRect.height, cabe = Math.min(alto, innerHeight) || 1, parte = x.intersectionRect.height / cabe;
+      if (parte > .55) empezo = true; g.vis = empezo && parte > .1; g.ir(); }, { threshold: [0, .1, .25, .4, .55, .7, .85, 1] }).observe(caja || r);
+    escenas.push(g); return g;
+  }
+  return { escena, escenas, quieto, S, F, L, o, T, X, Y };
+})();
+/* Apertura: la cámara entra al campo, se aleja y sigue las tarjetas que salen del celular hasta el total. En bucle. */
+(() => { const { escena, F, L, o, T, X, Y } = Ruta;
+escena(document.getElementById('apertura'), { D: 23000, fin: 18800, bucle: true, caja: [960, 800, 480, 560], armar(g) {
+  const { $, pista } = g, k = { esc: 900, lista: 2800, elige: 4300, baja: 6100, reps: [8150, 8700, 9250], ag1: 10300, decos: [12700, 13300], ag2: 14400, fin: 15500, vuelve: 20800 }, c = g.cel;
+  const P = c ? { campo: [199, 262, 1.22], lista: [199, 335, 1.14], tel: [199, 400, .68], rep: [205, 455, 1.12], par: [477, 400, .5], dec: [205, 480, 1.05], fin: [702, 385, .86], fin2: [702, 385, .88] }
+              : { campo: [199, 262, 1.72], lista: [199, 345, 1.5], tel: [199, 400, .97], rep: [199, 455, 1.4], par: [477, 400, .93], dec: [345, 440, 1.16], fin: [650, 388, 1.15], fin2: [650, 388, 1.18] };
+  g.camara([[0, P.campo], [2500, P.campo], [3600, P.lista], [4400, P.lista], [6000, P.tel], [6300, P.tel], [7900, P.rep], [10300, P.rep], [11700, P.par], [11800, P.par], [12700, P.dec], [14400, P.dec], [16600, P.fin, L], [20700, P.fin2], [23000, P.campo]]);
+  g.escribe($('.escrito'), 'Carrera 123 # 45', k.esc, 8000);
+  const ab = 'inset(0 0 530px 0)'; pista($('.sug'), [[0, { clipPath: ab, opacity: 0 }, L], [k.lista - 1, { clipPath: ab, opacity: 0 }, L], [k.lista, { clipPath: ab, opacity: 1 }, F], [k.lista + 460, { clipPath: 'inset(0 0 290px 0)', opacity: 1 }], [8000, { clipPath: 'inset(0 0 290px 0)', opacity: 1 }, L], [8001, { clipPath: ab, opacity: 0 }]]);
+  pista($('.entra'), [[k.elige + 260, X(0)], [k.elige + 1100, X(-110)], [k.vuelve, X(-110)], [k.vuelve + 900, X(0)]]);
+  pista($('.entra-d'), [[k.elige + 260, X(390)], [k.elige + 1100, X(0)], [k.vuelve, X(0)], [k.vuelve + 900, X(390)]]);
+  pista($('.rueda'), [[k.baja, Y(0)], [k.baja + 1150, Y(-270)], [k.fin, Y(-270)], [k.fin + 1000, Y(-310)]]);
+  g.ver($('.a1'), k.ag1 + 120); g.ver($('.a2'), k.ag2 + 120); g.toque($('.d1'), k.elige); g.toque($('.d2'), k.ag1); g.toque($('.d3'), k.ag2);
+  // contadores: 3 repetidores de $5.000 y 2 decos de $15.000
+  g.toques($('.dr'), k.reps); g.toques($('.dd'), k.decos); k.reps.forEach((t, i) => g.ver(g.$$('.a0 .cuenta')[i], t + 60, 0, 140)); k.decos.forEach((t, i) => g.ver(g.$$('.a1 .cuenta')[i], t + 60, 0, 140));
+  const sale = (e, t, y, x1) => { const A = `translate(82px,${y}px)`, B = `translate(${x1}px,92px)`; pista(e, [[0, { opacity: 0, transform: A }, L], [t + 80, { opacity: 0, transform: A }, L], [t + 200, { opacity: 1, transform: A }], [t + 1400, { opacity: 1, transform: B }], [20700, { opacity: 1, transform: B }], [21300, { opacity: 0, transform: B }]]); };
+  sale($('.k1'), k.ag1, 160, 712); sale($('.k2'), k.ag2, 208, 446);
+  const z = $('.tot'), [b1, b2] = g.$$('.tot b'), u = v => T(`translateY(${v}px)`);
+  pista(z, [[0, { opacity: 0, ...u(24) }], [k.ag1 + 600, { opacity: 0, ...u(24) }, F], [k.ag1 + 1400, { opacity: 1, ...u(0) }], [20700, { opacity: 1, ...u(0) }], [21300, { opacity: 0, ...u(0) }]]);
+  pista(b1, [[k.ag2 + 800, u(0)], [k.ag2 + 1500, u(-50)]]); pista(b2, [[k.ag2 + 800, u(50)], [k.ag2 + 1500, u(0)]]); g.ver($('.tot-d'), k.ag2 + 900, 0, 500);
+} }); })();
+/* Funnel: la barra completa, el tramo que siguió y la cámara que lo amplía para ver cuántos terminaron. */
+(() => { const { escena, F, o, T } = Ruta, sx = v => T(`scaleX(${v})`);
+escena(document.getElementById('p1'), { D: 5600, armar(g) { const { $, pista } = g, sube = (e, t) => pista(e, [[t, { opacity: 0, transform: 'translateY(14px)' }, F], [t + 700, { opacity: 1, transform: 'none' }]]);
+  sube($('.p1-n1'), 100); pista($('.p1-todo'), [[150, sx(0)], [1350, sx(1)]]); g.ver($('.p1-parte'), 1500, 0, 450);
+  pista($('.p1-lupa svg'), [[2100, { clipPath: 'inset(0 0 100% 0)' }], [3100, { clipPath: 'inset(0 0 0% 0)' }]]);
+  const a = `translateY(-${g.cel ? 176 : 214}px) scaleX(.0521)`; pista($('.p1-emp'), [[0, { opacity: 0, transform: a }], [2050, { opacity: 0, transform: a }], [2100, { opacity: 1, transform: a }], [3300, { opacity: 1, transform: 'none' }]]);
+  sube($('.p1-n2'), 2900); pista($('.p1-ter'), [[3700, sx(0)], [4700, sx(1)]]); sube($('.p1-n3'), 4400); } }); })();
+/* La espera: el tiempo se llena de 10 minutos a 1 día y la llamada llega al final. */
+(() => { const { escena, F, T } = Ruta, a = 10 / 1440;
+escena(document.getElementById('p2'), { D: 5200, armar(g) { const { $, pista } = g; const C = 'cubic-bezier(.5,0,.25,1)';
+  pista($('.p2-lleno'), [[900, T(`scaleX(${a})`), C], [3700, T('scaleX(1)')]]);
+  pista($('.p2-frase'), [[3800, { opacity: 0, transform: 'translateY(10px)' }, F], [4600, { opacity: 1, transform: 'none' }]]); },
+  cada(t, g) { const x = new DOMMatrix(getComputedStyle(g.$('.p2-lleno')).transform).a, m = x * 1440, e = g.$('.p2-reloj'); e.textContent = m >= 1430 ? '1 día' : m < 60 ? `${Math.max(10, Math.round(m / 5) * 5)} minutos` : `${Math.round(m / 60)} h`;
+    const w = g.$('.p2-riel').clientWidth, ll = g.$('.p2-llama'), an = ll.offsetWidth;
+    // la línea va en el borde del tiempo; el texto la acompaña sin salirse por la izquierda
+    g.$('.p2-linea').style.transform = `translateX(${Math.min(w - 2, x * w - 2)}px)`; ll.style.transform = `translateX(${Math.max(-(w - an), (x - 1) * w)}px)`; ll.style.textAlign = 'right';  } }); })();
+/* Una dirección, dos formularios: mientras uno va campo por campo, el otro se resuelve con una sugerencia.
+   La cámara se queda con el campo único y sus partes aparecen en el formato del sistema. */
+(() => { const { escena, F, L, o, T, X, Y } = Ruta;
+escena(document.getElementById('p3'), { D: g => g.cel ? 10200 : 7400, caja: [1000, 600, 480, 560], armar(g) {
+  const { $, $$, pista } = g, c = g.cel, t = c ? 3500 : 700, lista = t + 1900, el = lista + 1200, aleja = el + 700, sis = aleja + 900;
+  if (c) g.camara([[0, [239, 330, 1.12]], [2700, [239, 330, 1.12]], [3800, [760, 290, 1.12]]]);
+  else g.camara([[0, [500, 300, 1]], [aleja, [500, 300, 1]], [aleja + 1500, [534, 288, 1.14]]]);
+  pista($('.p3-rueda'), [[200, Y(0)], [1100, Y(-150)]]);
+  // el foco pasa por tipo de vía y los tres números
+  const f = $('.p3-foco'), q = [[14, 445, 347], [14, 501, 94], [140, 501, 94], [266, 501, 94]], paso = c ? 480 : 850;
+  f.style.cssText = ''; const b = q.map(([x, y, w]) => ({ left: x + 'px', top: y + 'px', width: w + 'px' }));
+  const ks = [[0, { ...b[0], opacity: 0 }], [800, { ...b[0], opacity: 0 }], [1100, { ...b[0], opacity: 1 }]]; q.forEach((_, i) => { if (i) ks.push([1100 + i * paso - 260, { ...b[i - 1], opacity: 1 }], [1100 + i * paso, { ...b[i], opacity: 1 }]); });
+  ks.push([1100 + 3 * paso + 400, { ...b[3], opacity: 1 }], [1100 + 3 * paso + 700, { ...b[3], opacity: 0 }]); pista(f, ks);
+  g.escribe($('.escrito'), 'Carrera 123 Bis', t); g.ver($('.completo'), el + 130, 0, 160); g.toque($('.dedo'), el);
+  const ce = 'inset(0 0 100% 0)'; pista($('.p3-lista'), [[0, { opacity: 0, clipPath: ce }], [lista, { opacity: 1, clipPath: ce }, F], [lista + 420, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }], [el + 150, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }], [el + 480, { opacity: 0, clipPath: 'inset(0 0 0% 0)' }]]);
+  if (!c) { pista($('.p3-t1'), [[aleja, { opacity: 1 }], [aleja + 1100, { opacity: .4 }]]); }
+  g.ver($('.p3-cab span'), sis, 0, 500); $$('.p3 dd, dd').forEach((e, i) => pista(e, [[sis + 250 + i * 120, { opacity: 0, transform: 'translateY(-16px)' }, F], [sis + 950 + i * 120, { opacity: 1, transform: 'none' }]]));
+} }); })();
+/* La solución: los cinco pasos con sus pantallas. La cámara se acerca a lo que la persona hace en cada uno.
+   Avanza sola en bucle; al escoger un paso, se ve ese paso y se queda ahí. */
+(() => { const { escena, quieto, F, L, o, T, X, Y } = Ruta, ini = [0, 4400, 7400, 15900, 18900], fin = [4100, 6950, 15700, 18700, 22400], D = 23600; let solo = null;
+const g = escena(document.getElementById('p4'), { D, fin: 15500, bucle: true, caja: [640, 800, 480, 560], armar(g) {
+  const { $, pista } = g, c = g.cel ? .78 : 1, p = (y, s) => [199, y, s * c];
+  g.camara([[0, p(290, 1.45)], [2500, p(300, 1.45)], [4300, p(345, 1.4)], [5400, p(388, 1.2)], [7300, p(388, 1.26)], [8500, p(425, 1.24)], [15700, p(435, 1.27)], [16900, p(440, 1.02), L], [18800, p(440, 1.05)], [19900, p(440, 1.05)], [21200, p(455, 1.45)], [22500, p(455, 1.47)], [D, p(290, 1.45)]]);
+  g.escribe($('.escrito'), 'Carrera 123 # 45', 500, 8000); const ab = 'inset(0 0 530px 0)', ya = 'inset(0 0 290px 0)';
+  pista($('.sug'), [[0, { clipPath: ab, opacity: 0 }, L], [2399, { clipPath: ab, opacity: 0 }, L], [2400, { clipPath: ab, opacity: 1 }, F], [2860, { clipPath: ya, opacity: 1 }], [8000, { clipPath: ya, opacity: 1 }, L], [8001, { clipPath: ab, opacity: 0 }]]);
+  g.toque($('.d1'), 3800);
+  pista($('.velo'), [[4150, o(0)], [4700, o(.62)], [7000, o(.62)], [7500, o(0)], [15900, o(0)], [16500, o(.62)], [19850, o(.62), L], [19851, o(0)]]);
+  pista($('.p4-plan'), [[4200, Y(660)], [5200, Y(0)], [7000, Y(0)], [7800, Y(660)]]); g.toque($('.d2'), 6750);
+  const queda = (e, t, d) => pista(e, [[0, o(0), L], [t, o(0)], [t + d, o(1)], [19900, o(1), L], [19901, o(0)]]);
+  queda($('.a0'), 6950, 250); queda($('.a1'), 11220, 380); queda($('.a2'), 14120, 380);
+  const reps = [9000, 9550, 10100], decos = [12350, 12950]; g.toques($('.dr'), reps); g.toque($('.d3'), 11100); g.toques($('.dd'), decos); g.toque($('.d4'), 14000);
+  reps.forEach((t, i) => g.ver(g.$$('.a0 .cuenta')[i], t + 60, 0, 140)); decos.forEach((t, i) => g.ver(g.$$('.a1 .cuenta')[i], t + 60, 0, 140));
+  pista($('.p4-con'), [[15950, Y(545)], [16900, Y(0)], [19900, Y(0), L], [19901, Y(545)]]);
+  pista($('.ins'), [[0, { opacity: 1, ...X(390) }], [18900, { opacity: 1, ...X(390) }], [19800, { opacity: 1, ...X(0) }], [22600, { opacity: 1, ...X(0) }], [23100, { opacity: 0, ...X(0) }]]); g.toque($('.d5'), 21700);
+  g.$$('.p4-barra').forEach((e, i) => pista(e, [[0, T('scaleX(0)'), L], [ini[i], T('scaleX(0)'), L], [fin[i], T('scaleX(1)'), L], [(ini[i + 1] ?? 23100), T('scaleX(1)'), L], [(ini[i + 1] ?? 23100) + 1, T('scaleX(0)')]].filter((x, j) => !(i === 0 && j === 1))));
+}, cada(t, g) { const i = solo ?? ini.findLastIndex(x => t >= x); g.$$('.p4-pasos button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'step' : 'false'));
+  if (solo != null && t >= fin[solo]) { g.saltar(fin[solo]); g.pausado = true; solo = null; g.ir(); } } });
+g?.$$('.p4-pasos button').forEach((b, i) => b.addEventListener('click', () => { if (quieto) { g.saltar(fin[i]); g.c.cada(fin[i], g); return; } solo = i; g.pausado = false; g.saltar(i ? ini[i] + 500 : 0); g.vis = true; g.ir(); })); })();
+</script>
+</body>
+</html>
