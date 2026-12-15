@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okan, una sola plataforma para los procesos internos de BRM</title>
+<meta name="description" content="Okan es una aplicación web donde los empleados, los líderes y las áreas de BRM, una empresa BPO, piden, aprueban y controlan sus procesos internos.">
+<style>
+:root{--azul:#4169E1;--azul-t:#3558C8;--tinta:#1F2430;--tinta-2:#474E5F;--gris:#5F6678;--linea:#D5DAE5;--fondo:#F5F7FD;--blanco:#fff;
+  font-family:Roboto,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--tinta)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--azul-t)}
+a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.columna{max-width:760px;margin:0 auto;padding:0 20px}
+.ancho{max-width:1160px;margin:0 auto;padding:0 20px}
+header{padding:72px 0 32px}
+.categoria{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--azul-t);margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 20px;letter-spacing:-.01em}
+.bajada{font-size:20px;line-height:1.5;color:var(--tinta-2);margin:0}
+.portada{margin:36px auto 0}
+/* Composición de apertura: cuatro pantallas reales superpuestas sobre el fondo azul claro de Okan. */
+.abanico{position:relative;aspect-ratio:1.6;border-radius:20px;background:linear-gradient(160deg,#E3EAFC 0%,#F0F4FE 55%,#DCE5FB 100%);overflow:hidden}
+.abanico img{position:absolute;height:auto;border-radius:10px;border:1px solid #D5DAE5;background:#fff;box-shadow:0 18px 48px rgba(31,36,48,.16)}
+.abanico .p-costo{left:3%;top:7%;width:54%}
+.abanico .p-vacante{left:46%;top:6%;width:50%}
+.abanico .p-perfil{left:5%;top:38%;width:47%}
+.abanico .p-solicitudes{left:38%;top:40%;width:58%;box-shadow:0 24px 60px rgba(31,36,48,.24)}
+@media (max-width:640px){
+  .abanico{aspect-ratio:1.15}
+  .abanico .p-vacante{display:none}
+  .abanico .p-costo{left:12%;top:4%;width:84%}
+  .abanico .p-perfil{left:7%;top:19%;width:86%}
+  .abanico .p-solicitudes{left:3%;top:36%;width:94%}
+}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0;padding:0;list-style:none}
+.cifras li{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:18px 20px}
+.cifras .valor{display:block;font-size:30px;font-weight:700;color:var(--azul-t);line-height:1.15;font-variant-numeric:tabular-nums}
+.cifras .que{display:block;font-size:15px;color:var(--tinta-2);margin-top:6px}
+section{padding:40px 0 8px}
+h2{margin:0 0 16px;line-height:1.2}
+h2 .seccion{display:block;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--azul-t);margin-bottom:6px}
+h2 .titulo{display:block;font-size:clamp(24px,3.2vw,32px);font-weight:700}
+p,li{font-size:18px;line-height:1.6}
+.ficha dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0;font-size:17px;line-height:1.5}
+.ficha dt{font-weight:600}
+.ficha dd{margin:0;color:var(--tinta-2)}
+figure{margin:28px 0}
+figure.imagen img{border-radius:12px;border:1px solid var(--linea)}
+figcaption{font-size:14px;color:var(--gris);margin-top:8px}
+iframe.pieza{display:block;width:100%;border:0;height:320px;background:var(--fondo)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.descartada{border-left:3px solid var(--azul);padding-left:14px}
+.siguiente{padding:56px 0 96px}
+.siguiente a{font-size:22px;font-weight:600}
+@media (max-width:600px){.cifras{grid-template-columns:1fr}.ficha dl{grid-template-columns:1fr}.ficha dd{margin-bottom:8px}}
+</style>
+
+<link rel="stylesheet" href="../../casos.css">
+<link rel="canonical" href="https://felmorales15.github.io/casos/okan/">
+<meta property="og:url" content="https://felmorales15.github.io/casos/okan/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Los procesos de toda BRM en una sola plataforma">
+<meta property="og:description" content="Okan es la plataforma web de BRM, una empresa de tercerización de procesos (BPO), donde cerca de 1.000 empleados piden, aprueban y siguen sus solicitudes.">
+<meta property="og:image" content="https://felmorales15.github.io/casos/okan/img/solicitudes.jpg">
+</head>
+<body>
+<header class="sitio-cab"><a class="sitio-nombre" href="../../">Felipe<br>Morales</a><nav class="sitio-nav" aria-label="Secciones"><a href="../../#casos">Casos</a><a href="../../#trayectoria">Trayectoria</a><a href="../../#contacto">Contacto</a></nav><a class="sitio-pildora" href="mailto:felipemmd82@gmail.com?subject=Portafolio%20de%20Felipe%20Morales%20(contacto)">Escríbeme</a></header>
+
+<main>
+  <header>
+    <div class="columna">
+      <p class="categoria">Producto</p>
+      <h1>Okan, una sola plataforma para los procesos internos de BRM</h1>
+      <p class="bajada">Okan es una aplicación web donde los empleados, los líderes y las áreas de BRM, una empresa BPO, piden, aprueban y controlan sus procesos internos.</p>
+      <ul class="cifras" aria-label="Cifras destacadas">
+        <li><span class="valor">De días a horas</span><span class="que">trámites internos</span></li>
+        <li><span class="valor">Cerca de 1.000</span><span class="que">empleados usaban Okan</span></li>
+      </ul>
+    </div>
+    <figure class="portada ancho" aria-label="Pantallas de Okan">
+      <div class="abanico">
+        <img class="p-costo" src="img/costo-personal.jpg" width="1600" height="667" alt="Okan, pantalla Costo del personal de Nómina: tabla de empleados con centro de costos, cargo, cliente, campaña, fecha de ingreso, contratante y costo full, con el total arriba.">
+        <img class="p-vacante" src="img/vacante.jpg" width="1213" height="545" alt="Easy In, pantalla Vacante del aspirante: condiciones de la vacante y las nueve etapas del proceso, de Registro a Inicio laboral, con la segunda etapa, Entrevista, en curso y el estado Activo.">
+        <img class="p-perfil" src="img/perfil-empresarial.jpg" width="1600" height="900" alt="Okan, pantalla Mi perfil empresarial: foto, meses trabajados, llamadas realizadas y premios, y la información de seguimiento con mensajes de excelente trabajo, alerta y falla crítica.">
+        <img class="p-solicitudes" src="img/solicitudes.jpg" width="1600" height="900" alt="Okan, pantalla Solicitudes: tarjetas Permisos, Incapacidades, Vacaciones, Renuncias voluntarias y Certificados, cada una con su botón Seleccionar.">
+      </div>
+    </figure>
+  </header>
+
+  <section class="ficha" aria-labelledby="s-ficha">
+    <div class="columna">
+      <h2 id="s-ficha"><span class="titulo">Ficha</span></h2>
+      <dl>
+        <dt>Mi rol</dt><dd>Product designer: diseñé la plataforma de principio a fin, con la experiencia, la interfaz y los textos</dd>
+        <dt>Equipo</dt><dd>Una persona de producto y tres desarrolladores</dd>
+        <dt>Duración</dt><dd>9 meses</dd>
+        <dt>Herramientas</dt><dd>Figma y Maze</dd>
+        <dt>Resultado</dt><dd>Trámites internos que tomaban días se resuelven en horas</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-contexto">
+    <div class="columna">
+      <h2 id="s-contexto"><span class="seccion">Contexto</span><span class="vh">: </span><span class="titulo">Cada área resolvía sus procesos por su lado</span></h2>
+      <p>BRM es un BPO: opera procesos de atención y servicio para otras empresas. Los trámites de los empleados se pedían por correo, cada área llevaba sus procesos a su manera y la empresa pagaba varias herramientas externas por procesos que no controlaba. Okan es la plataforma web interna que juntó todo eso, y la usaban cerca de 1.000 empleados.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-problema">
+    <div class="columna">
+      <h2 id="s-problema"><span class="seccion">El problema</span><span class="vh">: </span><span class="titulo">Cada trámite interno dependía de una cadena de correos</span></h2>
+      <p>Cualquier trámite interno empezaba con un correo. El empleado tenía que saber a quién escribirle, esperar a que cada persona respondiera y volver a escribir cuando algo se quedaba quieto. Un proceso sencillo podía tardar días, a veces una semana, y nadie sabía en qué punto iba. Los líderes casi no veían qué pedía su gente a cargo, las áreas recibían cada solicitud con sus propios requisitos.</p>
+      <p>Teníamos que diseñar un solo lugar donde cada persona de la empresa pidiera, aprobara y siguiera sus procesos, y donde el sistema supiera a quién le tocaba cada paso.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-reparto">
+    <div class="columna">
+      <h2 id="s-reparto"><span class="seccion">Cómo se repartió el trabajo</span><span class="vh">: </span><span class="titulo">Un solo diseñador para toda la plataforma</span></h2>
+      <p>Diseñé la plataforma de principio a fin: la experiencia, la interfaz y los textos, del escritorio a la app móvil que se quedó en diseño. Trabajé con una persona de producto y tres desarrolladores, que construyeron Okan.</p>
+      <p>No usamos IA en este proyecto.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-investigacion">
+    <div class="columna">
+      <h2 id="s-investigacion"><span class="seccion">Investigación</span><span class="vh">: </span><span class="titulo">Cada perfil tenía su propia queja</span></h2>
+      <p>Entrevistamos a empleados, líderes y personas de gestión humana antes de diseñar. Los empleados sentían que cualquier proceso interno era lento. Los líderes casi no tenían control sobre su gente a cargo. En gestión humana, cada solicitud traía muchos pasos y requisitos, y de ahí salían las demoras.</p>
+      <p>Cada queja apuntaba a lo mismo: nadie veía el proceso completo, y cada persona dependía de que la anterior respondiera un correo.</p>
+    </div>
+    <div class="ancho"><iframe class="pieza" data-src="piezas/quejas-por-grupo.html" title="Pieza animada: quejas de empleados, líderes y gestión humana" loading="lazy"></iframe></div>
+  </section>
+
+  <section aria-labelledby="s-decisiones">
+    <div class="columna">
+      <h2 id="s-decisiones"><span class="seccion">Exploración y decisiones</span><span class="vh">: </span><span class="titulo">El sistema arma la cadena de aprobación</span></h2>
+      <p>La primera decisión fue quién arma la cadena de aprobación. Antes la armaba el empleado, correo por correo. En Okan el flujo sabe, según el rol de quien pide, quién debe aprobar, y le avisa a cada aprobador en orden.</p>
+    </div>
+    <div class="ancho"><iframe class="pieza" data-src="piezas/cadena-de-aprobacion-por-rol.html" title="Pieza animada: cadena de aprobación antes y en Okan" loading="lazy"></iframe></div>
+    <div class="columna">
+      <p>La segunda fue qué canal lanzar. Diseñamos completa una app móvil, BRM App, con perfil, solicitudes, encuestas y noticias. Al compararla con la webapp vimos que no traía funciones nuevas ni iba a generar retorno, así que no se lanzó y todo el esfuerzo se fue a la webapp.</p>
+      <p class="descartada"><strong>Alternativa descartada:</strong> app móvil, diseñada completa y sin lanzar.</p>
+    </div>
+    <div class="ancho"><iframe class="pieza" data-src="piezas/webapp-y-app-movil.html" title="Pieza animada: webapp y app móvil comparadas por funciones y retorno" loading="lazy"></iframe></div>
+  </section>
+
+  <section aria-labelledby="s-solucion">
+    <div class="columna">
+      <h2 id="s-solucion"><span class="seccion">La solución</span><span class="vh">: </span><span class="titulo">Un escritorio con lo que cada perfil necesita</span></h2>
+      <p>La versión de escritorio de Okan reúne los procesos de varias áreas. El módulo Solicitudes agrupa permisos, incapacidades, vacaciones, renuncias voluntarias y certificados. En la renuncia voluntaria, el empleado redacta la carta o carga un PDF y llena la encuesta de retiro; su jefe la revisa en una tabla con los estados Pendiente, Aceptada y Cancelada.</p>
+    </div>
+    <div class="ancho"><iframe class="pieza" data-src="piezas/flujo-de-una-renuncia.html" title="Pieza animada: flujo de una renuncia del empleado al jefe inmediato" loading="lazy"></iframe></div>
+    <div class="columna">
+      <p>Cada perfil ve lo suyo: empleado, jefe inmediato, director de planeación financiera, gerente de operación y el equipo de selección. Hay módulos de documentos con firma, encuestas, comisiones, nómina y costos del personal. Easy In, el módulo de selección, lleva al aspirante desde su registro hasta su inicio laboral.</p>
+      <p>Todo está construido sobre un sistema de diseño en Figma con átomos, moléculas y componentes, como el editor de texto y la firma de documentos.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-resultados">
+    <div class="columna">
+      <h2 id="s-resultados"><span class="seccion">Resultados</span><span class="vh">: </span><span class="titulo">Los trámites internos pasaron de días a horas</span></h2>
+      <p>Los trámites que dependían de correos y tardaban días pasaron a resolverse en horas, y algunos salían al momento. Todas las solicitudes de la empresa pasaban por Okan, que usaban cerca de 1.000 empleados, y BRM redujo lo que pagaba en herramientas externas.</p>
+      <p>Los líderes empezaron a ver en una tabla el estado de lo que pedía su gente. Todo lo diseñado salió a producción, menos la app móvil.</p>
+      <ul class="cifras" aria-label="Cifras de resultados">
+        <li><span class="valor">De días a horas</span><span class="que">trámites internos</span></li>
+        <li><span class="valor">Cerca de 1.000</span><span class="que">empleados usaban Okan</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-aprendizajes">
+    <div class="columna">
+      <h2 id="s-aprendizajes"><span class="seccion">Aprendizajes</span><span class="vh">: </span><span class="titulo">Los tiempos debían quedar medidos en el sistema</span></h2>
+      <p>Sabemos cuánto bajaron los tiempos porque el equipo vivió el antes y el después, pero Okan no guardaba un tablero con esa medición. En un próximo proyecto dejaría una línea base desde el primer día, con el tiempo de cada solicitud y quién la detuvo, para mostrar el cambio con datos y encontrar dónde se sigue atascando un proceso.</p>
+    </div>
+  </section>
+
+  </main>
+<nav class="sitio-sig" aria-label="Siguiente caso"><p>Siguiente caso</p><a href="../brm-parking/"><span>Pagar desde el celular y salir sin pasar por la caseta</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a></nav>
+<footer class="sitio-pie"><a href="../../#casos">Volver a los casos</a><a href="#">Volver arriba</a></footer>
+
+<script>
+/* Entrada de la composición de apertura: una vez, con la curva mov del lenguaje Relevo (resorte 180, 27; escala 0,9; stagger 60 ms).
+   Con ?capture=1, ?reduced=1 o movimiento reducido queda quieta en su estado final. */
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('capture') === '1' || q.get('reduced') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let x = 0, v = 0, t = 0; const m = [];
+  while (t < 4) { v += (-180 * (x - 1) - 27 * v) / 1000; x += v / 1000; t += .001; m.push(x); if (t > .05 && Math.abs(x - 1) < .0005 && Math.abs(v) < .005) break; }
+  const pts = []; for (let i = 0; i <= 48; i++) pts.push(+m[Math.round(i / 48 * (m.length - 1))].toFixed(4)); pts[48] = 1;
+  const mov = CSS.supports('animation-timing-function', 'linear(0,1)') ? `linear(${pts.join(',')})` : 'cubic-bezier(.22,1,.36,1)';
+  document.querySelectorAll('.abanico img').forEach((img, i) => img.animate(
+    [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 700, delay: 120 + i * 60, easing: mov, fill: 'backwards' }));
+})();
+/* Las piezas viven en iframes; se les pasa ?capture=1 o ?reduced=1 si la página los trae, y avisan su altura. */
+const q = new URLSearchParams(location.search);
+const extra = ['embebida=1'].concat(['capture', 'reduced'].filter(k => q.get(k) === '1').map(k => k + '=1')).join('&');
+document.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src + '?' + extra; });
+addEventListener('message', e => {
+  const d = e.data; if (!d || !d.okanPieza) return;
+  document.querySelectorAll('iframe.pieza').forEach(f => { if (f.contentWindow === e.source) f.style.height = d.alto + 'px'; });
+});
+</script>
+</body>
+</html>

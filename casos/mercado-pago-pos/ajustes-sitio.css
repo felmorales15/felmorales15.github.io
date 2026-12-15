@@ -1,0 +1,3 @@
+/* Tarifa de la venta debajo del total, en el detalle y en el pago exitoso (Felipe, 2026-12-15). */
+.filas .tarifa-fila{padding-top:calc(8*var(--u));font-size:calc(11*var(--u));color:#676767;gap:calc(8*var(--u))}
+.filas .tarifa-fila span:last-child{text-align:right;white-space:nowrap}

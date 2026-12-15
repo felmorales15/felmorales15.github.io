@@ -8,6 +8,9 @@
 html{background:#E7E9EC!important}
 body{background:#E7E9EC!important;color:#121417!important;font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 main{padding-top:64px}
+/* Montajes que abren con su propio header antes de <main>: el mismo espacio bajo la cabecera fija. */
+body > header:not(.sitio-cab) ~ main{padding-top:0}
+body > header:not(.sitio-cab){margin-top:64px}
 
 /* Títulos del caso con la tipografía del sitio; los de las piezas quedan como están */
 main :is(h1,h2):not(figure *,[data-pieza] *,.pz *,.fono *,.esc *){
